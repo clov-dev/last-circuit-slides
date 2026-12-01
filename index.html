@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAST CIRCUIT 발표 자료</title>
+<meta name="description" content="지하 격납고 FPS 트래킹 연습 게임 LAST CIRCUIT의 발표 자료 20장">
+<meta property="og:title" content="LAST CIRCUIT 발표 자료">
+<meta property="og:description" content="지하 격납고 FPS 트래킹 연습 게임 · 발표 자료 20장">
+<meta property="og:image" content="https://rhdnwls31-arch.github.io/last-circuit-slides/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rhdnwls31-arch.github.io/last-circuit-slides/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;600&family=Big+Shoulders+Stencil+Display:wght@800&display=swap">
+<style>
+/* 게임 HUD 그대로: 먹색 바탕 · 회백 글자 · 가는 선 · 좁은 면적의 주황 · 경고 줄무늬 */
+:root{--ink:#0B0B0A;--panel:#121210;--fg:#E6E3D8;--dim:#9A978A;--line:rgba(220,216,200,.22);--acc:#C9701F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--fg);font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;min-height:100dvh}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(-45deg,var(--acc) 0 10px,var(--ink) 10px 20px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:4px}
+.brand span{color:var(--dim);font-family:"IBM Plex Sans KR",sans-serif;font-weight:600;letter-spacing:0;font-size:15px;margin-left:10px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lk{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 14px "IBM Plex Sans KR",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.lk:hover,.lk:focus-visible{border-color:var(--acc);outline:none}
+.lk.play{border-color:var(--acc)}
+.lk.play::before{content:"";width:0;height:0;border-left:8px solid var(--acc);border-top:5px solid transparent;border-bottom:5px solid transparent}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0}
+.stage{position:relative;width:min(100%, calc((100dvh - 190px) * 16 / 9));aspect-ratio:16/9;border:1px solid var(--line);background:var(--panel);touch-action:pan-y}
+.stage::before,.stage::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--acc);pointer-events:none;z-index:2}
+.stage::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.stage::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.hit{position:absolute;top:0;bottom:0;width:30%;background:none;border:0;cursor:pointer}
+.hit.prev{left:0}.hit.next{right:0}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 20px 26px}
+.btn{width:48px;height:42px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 16px "Chakra Petch",sans-serif;cursor:pointer}
+.btn:hover:not(:disabled),.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.btn:disabled{color:#4a4943;cursor:default}
+.count{font-family:"Big Shoulders Stencil Display",sans-serif;font-weight:800;font-size:30px;letter-spacing:1px;min-width:92px;text-align:center}
+.count b{color:var(--acc);font-weight:800}
+.title{color:var(--dim);font-size:15px;max-width:min(55vw,720px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid{position:fixed;inset:0;background:rgba(11,11,10,.97);overflow:auto;padding:76px 20px 36px;display:none;z-index:5}
+.grid.show{display:block}
+.grid ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;max-width:1400px;margin:0 auto}
+.grid a{display:block;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.45}
+.grid a i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--dim);margin-right:8px}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);margin-bottom:8px}
+.grid a:hover img,.grid a.on img{border-color:var(--acc)}
+.grid a.on i{color:var(--acc)}
+.grid .close{position:fixed;top:18px;right:20px}
+@media (max-width:640px){header{padding:12px 16px}.brand span{display:none}.title{display:none}footer{padding:8px 16px 22px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">LAST CIRCUIT<span>발표 자료</span></div>
+<nav class="links">
+<a class="lk play" href="https://claude.ai/artifact/KEAQEgTgkZ2wNVkbgG9FA1" target="_blank" rel="noopener">바로 플레이</a>
+<a class="lk" href="LAST_CIRCUIT_발표자료.pdf" download>PDF 받기</a>
+<button class="lk" id="gridBtn" type="button">전체 보기</button>
+</nav>
+</header>
+<main>
+<div class="stage" id="stage">
+<img id="slide" src="slides/01.jpg" alt="">
+<button class="hit prev" id="hitPrev" type="button" aria-label="이전 장"></button>
+<button class="hit next" id="hitNext" type="button" aria-label="다음 장"></button>
+</div>
+</main>
+<footer>
+<button class="btn" id="prev" type="button" aria-label="이전 장">&lt;</button>
+<span class="count" id="count" aria-live="polite"><b>01</b> / 20</span>
+<button class="btn" id="next" type="button" aria-label="다음 장">&gt;</button>
+<span class="title" id="title"></span>
+</footer>
+<div class="grid" id="grid" aria-hidden="true">
+<button class="lk close" id="gridClose" type="button">닫기</button>
+<ol id="gridList"></ol>
+</div>
+<script>
+const TITLES = ["LAST CIRCUIT · 지하 격납고 FPS 트래킹 연습 게임", "숫자로 보는 나흘", "드론 공격 하나에서 연습 게임 8종까지", "드론 공격 — 콤보를 이으며 중장 플랫폼을 추적하는 장면", "전쟁이 끝난 지하 격납고, 마지막 회로가 아직 돈다", "움직이는 표적 위에 조준점을 계속 올려 두는 손맛", "준비부터 결과까지, 한 판의 흐름", "소형으로 콤보를 잇고, 배율이 쌓이면 대형을 잡는다", "같은 격납고에서 연습 종류를 넓혔다", "왜 놓쳤는지 알려 주는 결과 화면", "이미지 · 소리 파일 없이 코드로 만든 무게감", "놓친 이유를 수치로: 빗나간 방향 분류", "플레이 피드백을 점수 구조로 옮기기", "직접 해 보고 한 말이 규칙이 됐다", "피트로 떨어지면 벽에 끼여 움직이지 못함", "화면으로 찾아 제보한 문제들", "구현은 AI와 함께, 판단은 직접", "자동 검사로, 그리고 직접 쏴 보며 확인했다", "직접 내린 판단 6가지", "코드는 AI가 썼지만, 직접 쏴 봐야 알 수 있었다"];
+const N = TITLES.length;
+const pad = n => String(n).padStart(2, "0");
+const src = i => "slides/" + pad(i + 1) + ".jpg";
+const $ = id => document.getElementById(id);
+let cur = 0;
+function show(i, push) {
+  cur = Math.max(0, Math.min(N - 1, i));
+  $("slide").src = src(cur);
+  $("slide").alt = (cur + 1) + "장: " + TITLES[cur];
+  $("count").innerHTML = "<b>" + pad(cur + 1) + "</b> / " + N;
+  $("title").textContent = TITLES[cur];
+  $("prev").disabled = cur === 0;
+  $("next").disabled = cur === N - 1;
+  if (push !== false) history.replaceState(null, "", "#" + (cur + 1));
+  [cur - 1, cur + 1].forEach(j => { if (j >= 0 && j < N) { const p = new Image(); p.src = src(j); } });
+}
+function fromHash() { const n = parseInt(location.hash.slice(1), 10); return isNaN(n) ? 0 : n - 1; }
+$("prev").onclick = $("hitPrev").onclick = () => show(cur - 1);
+$("next").onclick = $("hitNext").onclick = () => show(cur + 1);
+addEventListener("hashchange", () => show(fromHash(), false));
+addEventListener("keydown", e => {
+  if ($("grid").classList.contains("show")) { if (e.key === "Escape") toggleGrid(false); return; }
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(cur + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(N - 1);
+});
+let tx = null;
+$("stage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("stage").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+});
+function toggleGrid(on) {
+  $("grid").classList.toggle("show", on);
+  $("grid").setAttribute("aria-hidden", on ? "false" : "true");
+  if (on) document.querySelectorAll("#gridList a").forEach((a, i) => a.classList.toggle("on", i === cur));
+}
+$("gridBtn").onclick = () => toggleGrid(true);
+$("gridClose").onclick = () => toggleGrid(false);
+$("gridList").innerHTML = TITLES.map((t, i) =>
+  '<li><a href="#' + (i + 1) + '"><img loading="lazy" src="' + src(i) + '" alt=""><i>' + pad(i + 1) + '</i>' + t.replace(/</g, "&lt;") + '</a></li>').join("");
+$("gridList").addEventListener("click", e => { if (e.target.closest("a")) toggleGrid(false); });
+show(fromHash(), false);
+</script>
+</body>
+</html>
